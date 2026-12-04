@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>WMS LEAN BCC | Accueil</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="./css/landing.css">
+</head>
+<body>
+  <div class="landing-page">
+    <nav class="navigation" aria-label="Navigation principale">
+      <div class="brand" aria-label="WMS LEAN BCC">
+        <span class="brand-symbol" aria-hidden="true"></span>
+        <span class="brand-name">WMS LEAN BCC</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#accueil">ACCUEIL</a>
+        <a href="#le-projet">LE PROJET</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="sign-in-button" href="./login.html">SIGN IN</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero" id="accueil" aria-labelledby="welcome-title">
+        <div class="glow-effect" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1 id="welcome-title">BIENVENUE</h1>
+          <p>Plateforme de gestion des stocks alliant la démarche LEAN et les outils numériques au service de la Banque Centrale du Congo.</p>
+          <a class="learn-more-button" href="#le-projet">EN SAVOIR PLUS</a>
+        </div>
+      </section>
+
+      <section class="content-section project-section" id="le-projet" aria-labelledby="project-title">
+        <div class="section-content">
+          <p class="section-eyebrow">WMS LEAN BCC</p>
+          <h2 id="project-title">LE PROJET WMS LEAN BCC</h2>
+          <p class="section-description">Une application de fiabilisation de la gestion des stocks par l'intégration du Lean Management et des technologies numériques pour la Banque Centrale du Congo (Direction des Services Généraux - Service Stocks).</p>
+
+          <div class="project-grid">
+            <article class="project-card">
+              <span class="card-number" aria-hidden="true">01</span>
+              <h3>Gestion des Stocks</h3>
+              <p>Réception, sorties, inventaires et suivi en temps réel avec QR codes.</p>
+            </article>
+            <article class="project-card">
+              <span class="card-number" aria-hidden="true">02</span>
+              <h3>Noyau Lean</h3>
+              <p>Intégration des outils VSM, audits 5S, standardisation et amélioration continue (Kaizen).</p>
+            </article>
+            <article class="project-card">
+              <span class="card-number" aria-hidden="true">03</span>
+              <h3>Expéditions</h3>
+              <p>Suivi des demandes internes et provinciales avec traçabilité complète.</p>
+            </article>
+          </div>
+
+          <p class="project-credit">Conçu par <strong>Ruth Nzembula</strong>.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21104c">
+  <title>Connexion | WMS LEAN BCC</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/login.css">
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <section class="login-card" aria-labelledby="login-title">
+      <p class="login-brand">WMS LEAN BCC</p>
+      <div class="login-avatar" aria-hidden="true">
+        <svg viewBox="0 0 88 88">
+          <circle cx="44" cy="44" r="43"></circle>
+          <path d="M44 20a15 15 0 1 0 0 30 15 15 0 0 0 0-30Zm0 34c-14 0-25 7-25 16v4h50v-4c0-9-11-16-25-16Z"></path>
+        </svg>
+      </div>
+      <h1 id="login-title" class="visually-hidden">Connexion</h1>
+      <form id="login-form" class="login-form">
+        <label class="visually-hidden" for="login-email">Adresse e-mail</label>
+        <div class="login-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 8v-2a7 7 0 0 0-14 0v2h14Z"></path>
+          </svg>
+          <input id="login-email" name="email" type="email" placeholder="Adresse e-mail" autocomplete="username" required>
+        </div>
+
+        <label class="visually-hidden" for="login-password">Mot de passe</label>
+        <div class="login-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"></path>
+            <circle cx="12" cy="15" r="1"></circle>
+            <path d="M12 16v2"></path>
+          </svg>
+          <input id="login-password" name="password" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+          <button id="toggle-password" class="password-toggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+              <path class="eye-slash" d="m3 3 18 18"></path>
+            </svg>
+          </button>
+        </div>
+
+        <button class="login-submit" type="submit">Se connecter</button>
+      </form>
+      <p id="login-message" class="login-message" role="alert" hidden></p>
+      <a class="back-home" href="./index.html">Retour à l’accueil</a>
+    </section>
+  </div>
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>
