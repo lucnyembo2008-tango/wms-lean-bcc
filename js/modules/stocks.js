@@ -152,14 +152,26 @@ function appendArticleRow(tbody, article, actionDialog, qrDialog) {
   const actions = document.createElement("div");
   actions.className = "table-row-actions";
   const itemName = formatValue(designation);
-  for (const action of ["Voir", "Modifier", "Supprimer", "Générer QR Code"]) {
+  const rowActions = [
+    { label: "Voir" },
+    { label: "Modifier" },
+    { label: "QR", isQr: true },
+    { label: "Supprimer" }
+  ];
+  for (const action of rowActions) {
     const button = document.createElement("button");
-    button.className = "table-row-action";
+    button.className = action.isQr
+      ? "table-row-action qr-row-action"
+      : "table-row-action";
     button.type = "button";
-    button.textContent = action;
-    button.setAttribute("aria-label", `${action} : ${itemName}`);
+    button.textContent = action.label;
+    button.setAttribute(
+      "aria-label",
+      action.isQr ? `Générer QR Code : ${itemName}` : `${action.label} : ${itemName}`
+    );
+    if (action.isQr) button.title = "Générer le QR Code de l’article";
     button.addEventListener("click", () => {
-      if (action === "Générer QR Code") {
+      if (action.isQr) {
         try {
           qrDialog.open(formatValue(code), itemName);
         } catch (error) {
@@ -167,7 +179,7 @@ function appendArticleRow(tbody, article, actionDialog, qrDialog) {
         }
         return;
       }
-      actionDialog.open(action, itemName);
+      actionDialog.open(action.label, itemName);
     });
     actions.append(button);
   }

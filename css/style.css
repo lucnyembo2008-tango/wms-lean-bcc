@@ -1180,6 +1180,21 @@ input:focus { border-color: var(--blue); outline: 3px solid rgb(155 107 255 / 20
   color: #fff;
 }
 
+.qr-row-action {
+  min-width: 34px;
+  padding: 5px 8px;
+  border-color: rgba(24, 230, 255, .28);
+  color: #a7f3ff;
+  font-weight: 750;
+}
+
+.qr-row-action:hover,
+.qr-row-action:focus-visible {
+  border-color: rgba(24, 230, 255, .6);
+  background: rgba(24, 230, 255, .12);
+  color: #fff;
+}
+
 .data-status-badge {
   display: inline-flex;
   align-items: center;
@@ -1215,64 +1230,76 @@ input:focus { border-color: var(--blue); outline: 3px solid rgb(155 107 255 / 20
   justify-content: flex-start;
 }
 
-.location-search-dialog {
-  display: grid;
-  gap: 12px;
+.location-scan-button {
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 20px;
+  border: 1px solid rgba(24, 230, 255, .35);
+  background: linear-gradient(110deg, #542b85, #792e9f);
+  box-shadow: 0 0 22px rgba(24, 230, 255, .12);
+  font-size: 15px;
 }
 
-.location-search-input {
-  margin: 0;
-  border-color: rgba(182, 134, 220, .28);
-  background: #1b1028;
+.location-scan-button:hover {
+  background: linear-gradient(110deg, #653497, #9140b5);
+  box-shadow: 0 0 25px rgba(24, 230, 255, .2);
 }
 
-.location-camera-button {
-  justify-self: start;
-  margin: 0;
+.location-camera-dialog {
+  width: min(440px, calc(100vw - 32px));
+  text-align: center;
 }
 
-.location-camera-status {
-  min-height: 18px;
-  margin: 0;
-  color: #a999bd;
-  font-size: 12px;
+.qr-camera-frame {
+  position: relative;
+  width: min(250px, 70vw);
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin: 20px auto 16px;
+  border: 2px solid #18e6ff;
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(24, 230, 255, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 230, 255, .06) 1px, transparent 1px),
+    #0b0713;
+  background-size: 24px 24px;
+  box-shadow: 0 0 22px rgba(24, 230, 255, .2), inset 0 0 24px rgba(24, 230, 255, .08);
 }
 
-.location-search-results {
-  max-height: 280px;
-  overflow: auto;
-  color: #b9a9cb;
-  font-size: 12px;
+.qr-camera-frame::before {
+  position: absolute;
+  inset: 18%;
+  border: 1px solid rgba(243, 75, 219, .52);
+  content: "";
 }
 
-.location-result-list {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.qr-camera-scan-line {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  right: 12%;
+  left: 12%;
+  height: 2px;
+  background: #f34bdb;
+  box-shadow: 0 0 12px #f34bdb;
+  animation: qr-scan 2.2s ease-in-out infinite alternate;
 }
 
-.location-result-item {
-  display: grid;
-  gap: 5px;
-  padding: 12px;
-  border: 1px solid rgba(182, 134, 220, .14);
-  border-radius: 7px;
-  background: rgba(255, 255, 255, .025);
+.location-camera-message {
+  margin: 0 0 20px;
+  color: #cbb8df;
+  font-size: 14px;
 }
 
-.location-result-item strong {
-  color: #f6f0ff;
+.location-camera-dialog > .button-primary {
+  margin: 0 auto;
 }
 
-.location-result-item span {
-  color: #a999bd;
-  line-height: 1.5;
-}
-
-.location-search-dialog > .button-primary {
-  justify-self: end;
+@keyframes qr-scan {
+  to { transform: translateY(175px); }
 }
 
 .qr-label-dialog {

@@ -3,8 +3,8 @@ import { signOut } from "./auth.js";
 const menuItems = [
   { label: "Tableau de bord", href: "dashboard.html", icon: "dashboard" },
   { label: "Stocks", href: "stocks.html", icon: "stocks" },
-  { label: "Emplacements", href: "emplacements.html", icon: "locations" },
   { label: "Réception", href: "reception.html", icon: "reception" },
+  { label: "Emplacements", href: "emplacements.html", icon: "locations" },
   { label: "Inventaire", href: "inventory.html", icon: "inventory" },
   { label: "Expéditions", href: "shipments.html", icon: "shipments" },
   { label: "Déclassement", href: "declassement.html", icon: "archive" },
