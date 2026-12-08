@@ -14,7 +14,7 @@ async function initializePage() {
       actionLabel: "Nouvelle Demande",
       columns: [
         "N° Document",
-        "Destination",
+        "Service / Succursale destinataire",
         "Province",
         "Statut",
         "Actions"

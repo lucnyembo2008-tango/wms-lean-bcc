@@ -10,11 +10,11 @@ async function initializePage() {
     if (!user) return;
     const content = renderSidebar(user);
     tableView = renderTablePage(content, {
-      title: "Réception de Marchandises",
+      title: "Réception d'Articles",
       actionLabel: "Nouvelle Réception",
       columns: [
         "Date",
-        "Fournisseur",
+        "Service demandeur",
         "N° Bon de livraison",
         "Statut",
         "Actions"
@@ -24,7 +24,7 @@ async function initializePage() {
     if (error) throw new Error(`Chargement des réceptions impossible : ${error.message}`);
     populateDataTable(tableView, data, [
       { fields: ["date"], format: "date" },
-      { fields: ["fournisseur"] },
+      { fields: ["service_demandeur"] },
       { fields: ["numero_bon"] },
       { fields: ["statut"], badge: true },
       { action: true }
